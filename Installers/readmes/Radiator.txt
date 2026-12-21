@@ -1,0 +1,93 @@
+The Radiator
+Lovebox Audio
+=====================================================
+
+Analog-style saturation that adds warmth and density with a single control.
+
+WHAT IS IN THIS FOLDER
+  Windows\Install The Radiator.exe
+  MacOSX/Install The Radiator.pkg
+  README.txt
+
+WHAT GETS INSTALLED
+  - VST3 plugin (Windows and Mac)
+  - Audio Unit plugin (Mac only)
+  - Standalone app (use it without a DAW)
+
+-----------------------------------------------------
+INSTALL ON WINDOWS
+-----------------------------------------------------
+1. Close your DAW.
+2. Open the Windows folder and double-click  Install The Radiator.exe
+3. If Windows shows "Windows protected your PC", click "More info"
+   and then "Run anyway". This is normal for new plugins from small
+   developers.
+4. Click Yes if Windows asks for permission, then follow the steps
+   and click Install, then Finish.
+5. Start your DAW and rescan plugins if it does not appear right away.
+   Look for "Lovebox Radiator" (maker: Lovebox Audio).
+
+Where it is installed
+  VST3 plugin   C:\Program Files\Common Files\VST3
+  Standalone    C:\Program Files\Lovebox Audio\The Radiator
+
+To remove it: Windows Settings > Apps > The Radiator > Uninstall.
+
+-----------------------------------------------------
+INSTALL ON MAC
+-----------------------------------------------------
+Works on Macs with Apple Silicon (M1 and newer) and Intel, macOS 10.15 or newer.
+
+1. Close your DAW.
+2. Open the MacOSX folder and double-click  Install The Radiator.pkg
+3. If macOS says the installer cannot be opened because Apple cannot
+   check it for malicious software:
+     - Right-click (or Control-click) the .pkg file and choose Open,
+       then click Open again.
+     or
+     - Open System Settings > Privacy & Security, scroll down and click
+       "Open Anyway" next to the message about the installer.
+4. Follow the steps and enter your Mac password when asked.
+5. Start your DAW and rescan plugins if it does not appear right away.
+
+Where it is installed
+  VST3 plugin    /Library/Audio/Plug-Ins/VST3
+  Audio Unit     /Library/Audio/Plug-Ins/Components
+  Standalone     /Applications
+
+To remove it: delete the three files above named "Lovebox Radiator".
+
+-----------------------------------------------------
+HOW TO USE
+-----------------------------------------------------
+  - Heat: turn it up for more warmth, density and saturation.
+
+Put it on drums, bass, synths or the master bus. Start with Heat low and add until the sound feels fuller.
+
+-----------------------------------------------------
+TROUBLESHOOTING
+-----------------------------------------------------
+The plugin does not show up in my DAW
+  - Restart the DAW and rescan plugins.
+  - Make sure your DAW scans the standard VST3 folder (Windows:
+    C:\Program Files\Common Files\VST3). Most do by default.
+  - Ableton Live: Preferences > Plug-ins > turn on "Use VST3 Plug-in
+    System Folders", then click Rescan.
+  - Logic Pro (Mac): uses the Audio Unit version. Open Plug-in
+    Manager and run Reset and Rescan Selection if needed.
+  - FL Studio: Options > Manage plugins > Find plugins.
+
+Windows blocks the installer
+  Click "More info" and then "Run anyway".
+
+macOS blocks the installer
+  Right-click the .pkg and choose Open, or use Open Anyway in
+  System Settings > Privacy & Security.
+
+Still stuck?
+  Contact us through the Contact page on our website, or email
+  loveboxaudio@outlook.com and tell us your operating system, your DAW
+  and its version.
+
+-----------------------------------------------------
+Lovebox Audio - an Offline Society AB company
