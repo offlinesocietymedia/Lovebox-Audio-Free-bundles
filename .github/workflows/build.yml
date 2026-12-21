@@ -52,39 +52,45 @@ jobs:
           path: installer/*.exe
 
   macos:
-    runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { id: Radiator,  name: "The Radiator",   product: "Lovebox Radiator" }
-          - { id: Toaster,   name: "The Toaster",    product: "Lovebox Toaster" }
-          - { id: Accordion, name: "The Accordion",  product: "Lovebox Accordion" }
-          - { id: FryingPan, name: "The Frying Pan", product: "Lovebox Frying Pan" }
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
 
       - name: Configure (universal Intel + Apple Silicon)
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.15
 
-      - name: Build
-        run: cmake --build build --config Release --parallel --target ${{ matrix.id }}_VST3 ${{ matrix.id }}_AU ${{ matrix.id }}_Standalone
-
-      - name: Build the macOS installer
+      - name: Build all four plugins
         run: |
-          ART=$(find build -type d -name "${{ matrix.id }}_artefacts" | head -n 1)/Release
-          ls -R "$ART" | head -40
-          chmod +x Installers/macos/build_pkg.sh
-          Installers/macos/build_pkg.sh "${{ matrix.id }}" "${{ matrix.name }}" "${{ matrix.product }}" "${{ env.VERSION }}" "$ART" "$PWD/installer"
+          cmake --build build --config Release --parallel --target \
+            Radiator_VST3 Radiator_AU Radiator_Standalone \
+            Toaster_VST3 Toaster_AU Toaster_Standalone \
+            Accordion_VST3 Accordion_AU Accordion_Standalone \
+            FryingPan_VST3 FryingPan_AU FryingPan_Standalone
 
-      - name: Upload macOS installer
+      - name: Build the macOS installers
+        run: |
+          set -e
+          chmod +x Installers/macos/build_pkg.sh
+          mkpkg () {
+            id="$1"; name="$2"; product="$3"
+            ART=$(find build -type d -name "${id}_artefacts" | head -n 1)/Release
+            Installers/macos/build_pkg.sh "$id" "$name" "$product" "${{ env.VERSION }}" "$ART" "$PWD/installer"
+          }
+          mkpkg Radiator  "The Radiator"   "Lovebox Radiator"
+          mkpkg Toaster   "The Toaster"    "Lovebox Toaster"
+          mkpkg Accordion "The Accordion"  "Lovebox Accordion"
+          mkpkg FryingPan "The Frying Pan" "Lovebox Frying Pan"
+          ls -la installer
+
+      - name: Upload macOS installers
         uses: actions/upload-artifact@v4
         with:
-          name: installer-${{ matrix.id }}-macos
+          name: installers-macos
           path: installer/*.pkg
 
   package:
     needs: [windows, macos]
+    if: ${{ !cancelled() && needs.windows.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -99,10 +105,15 @@ jobs:
           mkdir -p release zips
           assemble () {
             id="$1"; name="$2"
-            mkdir -p "release/$name/Windows" "release/$name/MacOSX"
+            mkdir -p "release/$name/Windows"
             cp parts/installer-$id-windows/*.exe "release/$name/Windows/"
-            cp parts/installer-$id-macos/*.pkg   "release/$name/MacOSX/"
-            cp "Installers/readmes/$id.txt"      "release/$name/README.txt"
+            if [ -f "parts/installers-macos/Install $name.pkg" ]; then
+              mkdir -p "release/$name/MacOSX"
+              cp "parts/installers-macos/Install $name.pkg" "release/$name/MacOSX/"
+            else
+              echo "WARNING: no macOS installer for $name (the macOS build did not finish)"
+            fi
+            cp "Installers/readmes/$id.txt" "release/$name/README.txt"
             (cd release && zip -r "../zips/$name.zip" "$name")
           }
           assemble Radiator  "The Radiator"
